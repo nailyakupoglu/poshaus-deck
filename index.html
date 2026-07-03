@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<title>PosHaus — HoReCa İşletim Sistemi | evohaus</title>
+<meta name="description" content="PosHaus: restoran, kafe, bar ve beach club için tek pakette POS, QR menü, mutfak ekranı, yönetim, stok-muhasebe ve CRM. evohaus.">
+<meta name="theme-color" content="#0F1428">
+<meta property="og:title" content="PosHaus — Restoranınızın dijital kalbi">
+<meta property="og:description" content="Tek pakette HoReCa işletim sistemi. Kabasakal'da her gün canlı serviste.">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:"SF UI Display";src:local("SF UI Display"),url("./assets/fonts/SFUIDisplay-Light.otf") format("opentype");font-weight:300;font-display:swap}
+@font-face{font-family:"SF UI Display";src:local("SF UI Display"),url("./assets/fonts/SFUIDisplay-Medium.otf") format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:"SF UI Display";src:local("SF UI Display"),url("./assets/fonts/SFUIDisplay-Semibold.otf") format("opentype");font-weight:600;font-display:swap}
+@font-face{font-family:"SF UI Display";src:local("SF UI Display"),url("./assets/fonts/SFUIDisplay-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"SF UI Display";src:local("SF UI Display"),url("./assets/fonts/SFUIDisplay-Heavy.otf") format("opentype");font-weight:900;font-display:swap}
+:root{
+ --bg:#0F1428;--card:#161D38;--card2:#131A33;--border:#26304F;--divider:#212B49;
+ --accent:#3F83E8;--g1:#378BE5;--g2:#7F30CB;--body:#C4CAD8;--muted:#93A0C6;
+ --foot:#6B77A0;--foot2:#7E8AAD;--head:#FCFEFE;--arrow:#7FA9E8;
+ --grad:linear-gradient(135deg,#378BE5,#7F30CB);--yes:#4FE0AE;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--head);
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF UI Display","Segoe UI",Roboto,"Inter",sans-serif;
+ line-height:1.5;overflow-x:hidden}
+::selection{background:rgba(127,48,203,.5);color:#fff}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px;position:relative}
+.slide{padding:clamp(44px,9vw,84px) 0;position:relative;
+ background:radial-gradient(120% 80% at 88% 2%,rgba(127,48,203,.08),transparent 55%)}
+.slide + .slide{border-top:1px solid rgba(38,48,79,.5)}
+.acc{color:var(--accent)}
+/* kicker */
+.kick{display:flex;align-items:center;gap:11px;font-size:clamp(12px,3.2vw,15px);
+ font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.kdash{width:24px;height:2px;border-radius:2px;background:var(--grad);flex:none}
+/* headings */
+h2{font-size:clamp(26px,5.6vw,40px);font-weight:800;line-height:1.12;letter-spacing:-.015em;margin-bottom:6px}
+.lead{font-size:clamp(15px,3.4vw,20px);line-height:1.55;color:var(--body);max-width:62ch;margin:14px 0 4px}
+/* footer */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;
+ margin-top:clamp(24px,5vw,40px);padding-top:16px;border-top:1px solid var(--border)}
+.flabel{font-size:clamp(11px,2.8vw,14px);letter-spacing:.16em;text-transform:uppercase;color:var(--foot);min-width:0}
+.flock{display:flex;align-items:center;gap:7px;font-size:clamp(13px,3vw,18px);white-space:nowrap;flex:none}
+.flock b{font-weight:700;color:var(--head)}.flock i{font-style:normal;font-weight:300;color:var(--foot2)}
+/* chip + icon */
+.chip{width:clamp(42px,11vw,52px);height:clamp(42px,11vw,52px);border-radius:13px;background:var(--grad);
+ display:grid;place-items:center;flex:none;box-shadow:0 6px 18px rgba(53,30,90,.35)}
+.ic{width:52%;height:52%;color:#fff}
+.ic.sm{width:18px;height:18px}
+/* ---------- COVER ---------- */
+.cover{background:
+ radial-gradient(120% 95% at 84% 4%,rgba(127,48,203,.16),transparent 52%),
+ radial-gradient(95% 95% at 2% 100%,rgba(55,139,229,.1),transparent 55%),var(--bg)}
+.cov-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(28px,6vw,54px)}
+.evolock{display:inline-flex;align-items:center;gap:11px;font-size:clamp(24px,6vw,36px);font-weight:700;letter-spacing:-.01em}
+.evolock img{width:clamp(34px,8vw,46px);height:auto}
+.evolock.big{font-size:clamp(28px,7vw,38px)}.evolock.big img{width:clamp(40px,9vw,54px)}
+.pill{font-size:clamp(11px,2.9vw,16px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+ color:#B9C4E4;border:1px solid #2C3760;border-radius:999px;padding:8px 15px}
+.cov-main{display:grid;grid-template-columns:1fr;gap:clamp(28px,6vw,50px);align-items:center}
+.cov-h1{font-size:clamp(66px,20vw,140px);line-height:.94;font-weight:900;letter-spacing:-.03em;margin:6px 0}
+.cov-bar{width:clamp(120px,30vw,210px);height:7px;border-radius:3px;background:var(--grad);margin:18px 0 20px}
+.cov-sub{font-size:clamp(20px,5.4vw,44px);font-weight:500;color:#E4E9F6;letter-spacing:-.01em}
+.cov-right{position:relative;display:flex;justify-content:center}
+.hero{width:100%;max-width:940px;aspect-ratio:940/720;object-fit:cover;border-radius:22px;position:relative;z-index:1}
+.glow{position:absolute;inset:0;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(55,139,229,.34),rgba(127,48,203,.2) 55%,transparent 78%);
+ filter:blur(34px);z-index:0}
+.glow.big{inset:-6% -3%}
+@media(min-width:900px){
+ .cov-main{grid-template-columns:1fr 1.15fr}
+}
+/* ---------- CARD GRIDS (2,4,16) ---------- */
+.grid3{display:grid;grid-template-columns:1fr;gap:clamp(12px,3vw,18px);margin-top:clamp(20px,4vw,26px)}
+@media(min-width:640px){.grid3{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;
+ padding:clamp(16px,4vw,22px);display:flex;flex-direction:column}
+.card.tall{min-height:clamp(150px,20vw,210px)}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.cnum{font-size:clamp(18px,4vw,24px);font-weight:800;color:#38446E}
+.ctitle{font-size:clamp(17px,4vw,22px);font-weight:700;line-height:1.2;color:var(--head)}
+.ctitle.mt,.ctitle.mt2{margin-top:14px}
+.cbody{font-size:clamp(14.5px,3.4vw,18px);line-height:1.5;color:var(--body);margin-top:9px}
+.cfoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--border);
+ font-size:clamp(14px,3.6vw,19px);font-weight:300;color:var(--arrow)}
+/* ---------- SPLIT LAYOUTS ---------- */
+.split2{display:grid;grid-template-columns:1fr;gap:clamp(20px,4vw,34px);margin-top:clamp(18px,4vw,26px);align-items:start}
+.split2.gap{gap:clamp(18px,4vw,28px);align-items:stretch}
+@media(min-width:880px){.split2.gap>*{height:100%}}
+.split2.mt{margin-top:clamp(20px,4vw,30px)}
+@media(min-width:880px){.split2{grid-template-columns:1fr 1fr}}
+/* journey panel (slide 3) */
+.jpanel{background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:clamp(18px,4vw,26px)}
+.jhead{font-size:clamp(13px,3.4vw,17px);font-weight:700;letter-spacing:.16em;color:var(--muted);margin-bottom:16px}
+.jline{display:flex;flex-direction:column;gap:clamp(12px,2.6vw,16px);position:relative}
+.jrow{display:flex;gap:14px;align-items:flex-start}
+.jdot{width:clamp(30px,7vw,38px);height:clamp(30px,7vw,38px);border-radius:50%;background:var(--grad);
+ display:grid;place-items:center;font-weight:800;font-size:clamp(14px,3.4vw,18px);color:#fff;flex:none}
+.jdot.sm{width:30px;height:30px;font-size:15px}
+.jt{font-size:clamp(16px,3.9vw,22px);font-weight:700}
+.jb{font-size:clamp(13px,3.3vw,17px);color:var(--body);margin-top:2px}
+.icol{display:flex;flex-direction:column;gap:clamp(12px,2.6vw,16px)}
+.infocard{background:var(--card);border:1px solid var(--border);border-radius:16px;
+ padding:clamp(16px,3.6vw,22px);display:flex;gap:14px;align-items:flex-start}
+.numchip{width:clamp(46px,10vw,58px);height:clamp(46px,10vw,58px);border-radius:14px;background:var(--grad);
+ display:grid;place-items:center;font-size:clamp(20px,4.6vw,26px);font-weight:800;color:#fff;flex:none;line-height:1}
+.numchip.badge2{flex-direction:column;font-size:clamp(18px,4vw,22px)}
+.numchip.badge2 small{font-size:clamp(9px,2.2vw,11px);font-weight:600;opacity:.9}
+.ititle{font-size:clamp(17px,4.2vw,23px);font-weight:700}
+.ibody{font-size:clamp(14px,3.5vw,19px);color:var(--body);margin-top:6px;line-height:1.5}
+/* ---------- MODULE DETAIL (5,6,7,8,10) ---------- */
+.modsplit{display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,40px);margin-top:clamp(18px,4vw,26px);align-items:center}
+@media(min-width:900px){.modsplit{grid-template-columns:1.05fr .95fr}}
+.feats2{display:grid;grid-template-columns:1fr;gap:clamp(14px,3vw,22px)}
+@media(min-width:560px){.feats2{grid-template-columns:1fr 1fr}}
+.feat{display:flex;gap:13px;align-items:flex-start}
+.ftitle{font-size:clamp(16px,4vw,22px);font-weight:700;line-height:1.2}
+.fbody{font-size:clamp(14px,3.5vw,19px);color:var(--body);margin-top:5px;line-height:1.48}
+.modimg{display:flex;justify-content:center}
+/* device frames */
+.devwrap{position:relative;width:100%;display:flex;justify-content:center;padding:clamp(10px,3vw,24px)}
+.frame{background:linear-gradient(160deg,#1b2340,#0a0f20);padding:11px;position:relative;z-index:1;
+ box-shadow:0 22px 55px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
+.frame .screen{border-radius:inherit;overflow:hidden;position:relative}
+.frame.tablet{border-radius:26px;width:100%;max-width:560px}
+.frame.tablet .screen{border-radius:16px;aspect-ratio:16/10}
+.frame.wide{border-radius:22px;width:100%;max-width:620px}
+.frame.wide .screen{border-radius:14px;aspect-ratio:16/9}
+.frame.laptop{border-radius:20px;width:100%;max-width:600px}
+.frame.laptop .screen{border-radius:12px;aspect-ratio:16/10}
+.frame.phone{border-radius:38px;width:100%;max-width:300px;padding:7px;
+ background:var(--bg);border:1px solid rgba(255,255,255,.11);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.frame.phone .screen{border-radius:31px;background:var(--bg)}
+.frame.phone .screen img{width:100%;height:auto;object-fit:contain;display:block}
+.frame.phone::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);
+ width:34%;height:22px;background:#05070f;border-radius:0 0 14px 14px;z-index:3}
+.frame .screen img{width:100%;height:100%;object-fit:cover}
+.devwrap .glow{inset:6%;z-index:0}
+.badge{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:4;white-space:nowrap;
+ font-size:clamp(10px,2.6vw,13px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;
+ background:var(--grad);padding:6px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(53,30,90,.5)}
+/* ---------- BIG NUMBER COL (9,12,14) ---------- */
+.bignum-col,.claim-col,.kaba-left{min-width:0}
+.bignum{font-size:clamp(76px,20vw,120px);font-weight:900;color:var(--accent);line-height:.9;letter-spacing:-.03em}
+.bignum.plus{display:inline-flex;align-items:flex-start}.bignum.plus span{font-size:.6em}
+.bignum.sm2{font-size:clamp(60px,15vw,96px)}
+.bignum-t{font-size:clamp(20px,5vw,30px);font-weight:700;line-height:1.15;margin-top:8px}
+.bignum-b{font-size:clamp(15px,3.8vw,21px);color:var(--body);margin-top:14px;line-height:1.5;max-width:44ch}
+.metrics,.ministats{display:flex;gap:clamp(20px,5vw,34px);margin-top:clamp(18px,4vw,26px);flex-wrap:wrap}
+.metric b,.mstat b{font-size:clamp(30px,7vw,44px);font-weight:900;color:var(--accent);line-height:1;display:block}
+.metric b.sm{font-size:clamp(24px,5.5vw,34px)}
+.metric small,.mstat span{font-size:clamp(12px,3vw,15px);color:var(--muted);display:block;margin-top:6px;line-height:1.35}
+.metric,.mstat{border-left:2px solid var(--border);padding-left:14px}
+.ministats{gap:clamp(16px,4vw,26px)}
+/* list col (slide 9) */
+.listcol{display:flex;flex-direction:column}
+.lrow{display:flex;gap:14px;align-items:flex-start;padding:clamp(12px,2.6vw,16px) 0;border-bottom:1px solid var(--divider)}
+.lrow:last-child{border-bottom:none}
+.lt{font-size:clamp(16px,4vw,22px);font-weight:700}
+.lb{font-size:clamp(13px,3.4vw,18px);color:var(--body);margin-top:4px;line-height:1.45}
+/* ---------- INTEGRATIONS (11) ---------- */
+.grp{background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:clamp(18px,4vw,26px)}
+.grptag{display:inline-block;font-size:clamp(11px,2.8vw,14px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+ color:#fff;background:var(--grad);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.grprows{display:flex;flex-direction:column;gap:clamp(14px,3vw,20px)}
+/* ---------- KABASAKAL (12) ---------- */
+.kaba-head{display:flex;gap:16px;align-items:center}
+.kaba-htx{font-size:clamp(20px,5vw,30px);font-weight:700;line-height:1.12}
+.kaba-b{font-size:clamp(15px,3.8vw,21px);color:var(--body);margin:16px 0;line-height:1.5}
+.kaba-b b{color:#fff}
+.kaba-boxes{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:520px){.kaba-boxes{grid-template-columns:1fr 1fr}}
+.kbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.kbhead{display:flex;gap:11px;align-items:center;margin-bottom:10px}
+.kbhead .chip{width:40px;height:40px}
+.kbt{font-size:clamp(15px,3.8vw,20px);font-weight:700}
+.kbb{font-size:clamp(13px,3.2vw,16px);color:var(--body);line-height:1.5}
+.kstrip{display:flex;gap:12px;align-items:center;margin-top:16px;background:rgba(63,131,232,.08);
+ border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:clamp(14px,3.5vw,19px);color:var(--body)}
+.kstrip b{color:#fff}
+.kstrip .chip{width:38px;height:38px}
+/* ---------- JOURNEY STRIP (13) ---------- */
+.journeystrip{display:flex;gap:clamp(12px,3vw,20px);margin-top:clamp(18px,4vw,26px);
+ overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;align-items:start}
+.pstep{flex:0 0 auto;width:min(72vw,240px);scroll-snap-align:center;display:flex;flex-direction:column}
+.pshead{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;min-height:52px}
+.pslabel{font-size:clamp(14px,3.6vw,18px);font-weight:700;line-height:1.2}
+.frame.phone.slim{max-width:none;width:100%;border-radius:34px;padding:9px}
+.frame.phone.slim .screen{border-radius:26px;aspect-ratio:800/1448;background:transparent}
+.frame.phone.slim .screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.frame.phone.slim::before{width:38%;height:18px;top:13px}
+@media(min-width:900px){
+ .journeystrip{overflow:visible;display:grid;grid-template-columns:repeat(5,1fr)}
+ .pstep{width:auto}
+}
+/* ---------- CATALOG (14) ---------- */
+.catgrid{display:grid;grid-template-columns:1fr;gap:clamp(12px,3vw,16px)}
+@media(min-width:560px){.catgrid{grid-template-columns:1fr 1fr}}
+.catcard{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:clamp(15px,3.6vw,20px);
+ display:flex;gap:13px;align-items:flex-start}
+.cattitle{font-size:clamp(16px,4vw,21px);font-weight:700;line-height:1.2}
+.catbody{font-size:clamp(13px,3.2vw,16px);color:var(--body);margin-top:7px;line-height:1.55}
+/* ---------- MARKET TABLE (15) ---------- */
+.tablewrap{overflow-x:auto;margin-top:clamp(18px,4vw,26px);-webkit-overflow-scrolling:touch;
+ border:1px solid var(--border);border-radius:16px}
+/* mobile vertical cards for comparison */
+.cmp-cards{display:flex;flex-direction:column;gap:12px;margin-top:clamp(18px,4vw,26px)}
+.cmpcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.cmpcard.ph{background:var(--card);border-color:rgba(127,48,203,.45)}
+.cmpname{font-size:19px;font-weight:800;margin-bottom:10px}
+.cmpcard.ph .cmpname{color:#fff}
+.cmprow{display:flex;justify-content:space-between;align-items:center;gap:12px;
+ padding:10px 0;border-bottom:1px solid var(--divider);font-size:16px;color:var(--body)}
+.cmprow:last-child{border-bottom:none}
+.crlabel{color:#AEB8D4}
+@media(min-width:820px){.cmp-cards{display:none}}
+@media(max-width:819px){.tablewrap{display:none}}
+table.cmp{border-collapse:collapse;width:100%;min-width:680px}
+.cmp th,.cmp td{padding:clamp(12px,2.4vw,16px) clamp(10px,2vw,16px);text-align:center;
+ font-size:clamp(13px,2.6vw,17px);border-bottom:1px solid var(--border)}
+.cmp th{color:var(--muted);font-weight:700;background:rgba(19,26,51,.6)}
+.cmp th.first,.cmp td.first{text-align:left;position:sticky;left:0;background:var(--bg);z-index:2;min-width:200px}
+.cmp td.first{color:#D3DAF0;font-weight:500;font-size:clamp(13px,2.7vw,17px)}
+.cmp tbody tr:last-child td{border-bottom:none}
+.yes{display:inline-flex;align-items:center;justify-content:center;color:var(--yes)}
+.yes .ic{width:22px;height:22px;color:var(--yes);stroke-width:2.6}
+.no{color:#4A5478;font-size:1.15em;font-weight:400}
+.part{color:#AEB8D4;font-size:clamp(12px,2.4vw,15px)}
+.phrow{background:#151B33}
+.phrow td{background:#151B33;border-bottom:none;border-top:1px solid var(--border)}
+.phrow td.first,.phrow td.first.ph{background:#151B33;color:#fff;font-weight:800}
+.phrow .yes{color:#5FEBB8}
+/* buy + roadmap cards */
+.buycard,.roadcard{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:clamp(18px,4vw,26px)}
+.buytitle{font-size:clamp(17px,4.2vw,23px);font-weight:700;margin-bottom:10px}
+.buyanchor{font-size:clamp(26px,6.5vw,42px);font-weight:900;color:var(--g2);line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
+.buybody{font-size:clamp(14px,3.5vw,19px);color:var(--body);line-height:1.5}.buybody b{color:#fff}
+.roadhead{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.roadtitle{font-size:clamp(17px,4.2vw,23px);font-weight:700}
+.soon{font-size:clamp(10px,2.6vw,13px);font-weight:700;letter-spacing:.1em;color:#fff;background:var(--grad);
+ padding:4px 12px;border-radius:999px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips span{font-size:clamp(12px,3vw,16px);color:#D3DAF0;background:rgba(19,26,51,.7);
+ border:1px solid var(--border);border-radius:999px;padding:8px 15px}
+/* ---------- CLOSE PANELS (16) ---------- */
+.close{background:
+ radial-gradient(120% 95% at 84% 4%,rgba(127,48,203,.16),transparent 52%),
+ radial-gradient(95% 95% at 2% 100%,rgba(55,139,229,.1),transparent 55%),var(--bg)}
+.brandpanel{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:clamp(22px,5vw,34px);
+ display:flex;flex-direction:column;justify-content:center;gap:14px}
+.bptitle{font-size:clamp(19px,4.6vw,26px);font-weight:700;line-height:1.25}
+.bpsub{font-size:clamp(12px,3vw,15px);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ctapanel{background:var(--grad);border-radius:20px;padding:clamp(22px,5vw,34px);color:#fff;
+ display:flex;flex-direction:column;justify-content:center}
+.ctatitle{font-size:clamp(20px,5vw,28px);font-weight:800}
+.ctabar{width:70px;height:3px;background:rgba(255,255,255,.6);border-radius:2px;margin:14px 0 18px}
+.ctarow{font-size:clamp(15px,3.8vw,21px);line-height:1.6}.ctarow b{font-weight:700}
+.ctarow.sub{font-size:clamp(13px,3.3vw,18px);opacity:.92;margin-top:4px}
+/* decorative fib curve top-right (desktop only) */
+@media(max-width:640px){.slide{background:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.5-1.6L14 21l-2-1.6L10 21l-2.5-1.6L5 21z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol><symbol id="i-chef" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h12M6 20v-6c-1.7-.4-3-2-3-4a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 2-1.3 3.6-3 4v6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-2M8 14h8v6H8z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l3-4 3 3 5-6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4M4 4h13l-2 4 2 4H4"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></symbol><symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM22 20v-2a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8"/></symbol><symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18M9 5v14"/></symbol><symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M20 4v16M4 12h16M9 8l-3 4 3 4M15 8l3 4-3 4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></symbol><symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10.5 21a1.5 1.5 0 0 0 3 0"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 5-9 16-9 0 11-4 16-9 16zM4 20c3-8 8-11 13-12"/></symbol><symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16 9a3 3 0 0 1 0 6M18.5 7a6 6 0 0 1 0 10"/></symbol><symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></symbol><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11 16 7M8.2 13l7.8 4"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 0-2 2V6a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></symbol><symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM7 10a2 2 0 1 0 0-.01M5 16c0-1.7 1.3-3 3-3s3 1.3 3 3M14 9h4M14 13h4M14 16h3"/></symbol><symbol id="i-userplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M8.5 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 8v6M22 11h-6"/></symbol><symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19M7.5 8.5a1.5 1.5 0 1 0-.01 0M16.5 16.5a1.5 1.5 0 1 0-.01 0"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l9 5V5L6 10H4a1 1 0 0 0-1 1zM18 9a3 3 0 0 1 0 6"/></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5 10 13l2.5 7z"/><path d="M21 3 10 13"/></symbol><symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5c6-5 14-5 20 0M5 12c4-3.3 10-3.3 14 0M8 15.5c2.5-2 5.5-2 8 0M12 19h.01"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10v20H7zM10 18h4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6zM9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></symbol><symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></symbol></defs></svg>
+<section class="slide cover">
+  <div class="wrap">
+    <div class="cov-top">
+      <span class="evolock"><img src="assets/rabbit.png" alt=""><span>evohaus</span></span>
+      <span class="pill">Horeca İşletim Sistemi</span>
+    </div>
+    <div class="cov-main">
+      <div class="cov-left">
+        <h1 class="cov-h1">Pos<span class="acc">Haus</span></h1>
+        <div class="cov-bar"></div>
+        <p class="cov-sub">Restoranınızın dijital kalbi.</p>
+      </div>
+      <div class="cov-right">
+        <div class="glow big"></div>
+        <img class="hero" loading="lazy" src="assets/cover.jpg" alt="PosHaus restoran">
+      </div>
+    </div>
+    <div class="foot"><span class="flabel">01 · Kapak</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>01 Sorun</div>
+    <h2>Misafir beklerken, operasyon <span class="acc">dağınık.</span></h2>
+    <div class="grid3"><div class="card"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-receipt"/></svg></span><span class="cnum">01</span></div><div class="ctitle">Manuel Adisyon &amp; Yazar Kasa</div><div class="cbody">Kağıt fişler, hatalı toplamlar, yazar kasanın yavaşlığı.</div><div class="cfoot">→ Her hata bir ciro kaybı</div></div><div class="card"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-chef"/></svg></span><span class="cnum">02</span></div><div class="ctitle">Mutfakla Kopuk İletişim</div><div class="cbody">Garson yazar, mutfak yanlış okur; soğuyan tabak, uzayan süre.</div><div class="cfoot">→ Düşen memnuniyet, düşen puan</div></div><div class="card"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-eye"/></svg></span><span class="cnum">03</span></div><div class="ctitle">Gün Sonu Kör Noktası</div><div class="cbody">Nakit, kart, veresiye ayrı yerlerde; mutabakat saatler alır.</div><div class="cfoot">→ Kaçan hesap, kayıp saat</div></div><div class="card"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-printer"/></svg></span><span class="cnum">04</span></div><div class="ctitle">Baskı Menü Maliyeti</div><div class="cbody">Her fiyat değişiminde yeniden baskı; çok dilli menü imkânsız.</div><div class="cfoot">→ Tekrarlayan matbaa gideri</div></div><div class="card"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-chart"/></svg></span><span class="cnum">05</span></div><div class="ctitle">Veri Görünürlüğü Yok</div><div class="cbody">En çok satan ürün, kâr marjı, stok kaçağı — hiçbiri anlık değil.</div><div class="cfoot">→ Karar sezgiyle verilir</div></div><div class="card"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-flag"/></svg></span><span class="cnum">06</span></div><div class="ctitle">Rekabetin Gerisinde Kalmak</div><div class="cbody">Misafir QR menü, masadan sipariş ve hızlı servis bekler.</div><div class="cfoot">→ Sunmayan mekân kaybeder</div></div></div>
+    <div class="foot"><span class="flabel">02 · Sorun</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>02 Çözüm</div>
+    <h2>Bir platform. Altı modül. <span class="acc">Tek ekosistem.</span></h2>
+    <p class="lead">PosHaus, misafirin masaya oturduğu andan hesabın kapandığı ana kadar tüm yolculuğu tek sistemde toplar. Sipariş, mutfak, kasa, stok ve raporlama — hepsi senkron, hepsi anlık.</p>
+    <div class="split2">
+      <div class="jpanel">
+        <div class="jhead">MİSAFİR YOLCULUĞU</div>
+        <div class="jline"><div class="jrow"><span class="jdot">1</span><div class="jtx"><div class="jt">QR Tarama</div><div class="jb">Misafir masadaki QR'ı okutur</div></div></div><div class="jrow"><span class="jdot">2</span><div class="jtx"><div class="jt">Dijital Menü</div><div class="jb">Anında açılır — 4 dil (TR·EN·RU·DE)</div></div></div><div class="jrow"><span class="jdot">3</span><div class="jtx"><div class="jt">Masadan Sipariş</div><div class="jb">Kendi telefonundan verir</div></div></div><div class="jrow"><span class="jdot">4</span><div class="jtx"><div class="jt">Mutfak &amp; Bar</div><div class="jb">KDS ekranına anlık düşer</div></div></div><div class="jrow"><span class="jdot">5</span><div class="jtx"><div class="jt">Servis</div><div class="jb">Hazır sinyali masaya çıkar</div></div></div><div class="jrow"><span class="jdot">6</span><div class="jtx"><div class="jt">Ödeme &amp; Hesap</div><div class="jb">Nakit/kart, kısmi ödeme, veresiye</div></div></div></div>
+      </div>
+      <div class="icol"><div class="infocard"><span class="numchip">6</span><div class="itx"><div class="ititle">Tek Pakette Bütünlük</div><div class="ibody">POS, QR menü &amp; masadan sipariş, mutfak ekranı, yönetim, stok-muhasebe ve CRM ayrı lisans değil; tek pakette entegre çalışır.</div></div></div><div class="infocard"><span class="numchip badge2"><b>4</b><small>hafta</small></span><div class="itx"><div class="ititle">Hızlı Canlıya Geçiş</div><div class="ibody">Keşiften teslime ortalama süre. Donanım kurulumu ve saha eğitimi dahil; mevcut operasyon kesintiye uğramaz. Fark ilk haftadan görünür.</div></div></div><div class="infocard"><span class="numchip">TR</span><div class="itx"><div class="ititle">Türkçe Arayüz, Yerel Destek</div><div class="ibody">Anadil arayüz, KVKK uyumu, veri sahipliği sizde. Misafir menüsü 4 dilde: Türkçe, İngilizce, Rusça, Almanca.</div></div></div></div>
+    </div>
+    <div class="foot"><span class="flabel">03 · Çözüm</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>03 Modüller</div>
+    <h2>Altı modül, <span class="acc">tek paket.</span></h2>
+    <p class="lead">Hepsi tek pakette senkron çalışır; ayrı lisans, ayrı modül ücreti, ayrı destek yoktur. Rakiplerin ek ücretle sattığı her şey standarttır.</p>
+    <div class="grid3"><div class="card tall"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-receipt"/></svg></span><span class="cnum">01</span></div><div class="ctitle">POS &amp; Adisyon</div><div class="cbody">Tablet kasa; masa/adisyon, kısmi ödeme, veresiye, vardiya + X/Z raporu, termal fiş.</div></div><div class="card tall"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-qr"/></svg></span><span class="cnum">02</span></div><div class="ctitle">QR Menü &amp; Masadan Sipariş</div><div class="cbody">Misafir QR'ı okutur, kendi telefonundan sipariş verir. 4 dil, kalori &amp; içerik bilgisi, anlık güncelleme.</div></div><div class="card tall"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-chef"/></svg></span><span class="cnum">03</span></div><div class="ctitle">Mutfak &amp; Bar Ekranı</div><div class="cbody">Siparişler KDS'e anlık düşer; sesli uyarı, hazırlık süresi, gecikme vurgusu.</div></div><div class="card tall"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-chart"/></svg></span><span class="cnum">04</span></div><div class="ctitle">Yönetim &amp; Analitik</div><div class="cbody">Canlı dashboard, 13+ rapor, QR davranış analitiği, muhasebe export, rol bazlı yetki.</div></div><div class="card tall"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-cube"/></svg></span><span class="cnum">05</span></div><div class="ctitle">Stok, Reçete &amp; Muhasebe</div><div class="cbody">Reçete/maliyet, kritik stok uyarısı, tedarikçi cari, gider, bordro, personel mesai.</div></div><div class="card tall"><div class="chead"><span class="chip"><svg class="ic"><use href="#i-users"/></svg></span><span class="cnum">06</span></div><div class="ctitle">Üyelik, Kampanya &amp; CRM</div><div class="cbody">Üye girişi, sadakat indirimi, kampanya motoru, müşteri segmentasyonu, KVKK.</div></div></div>
+    <div class="foot"><span class="flabel">04 · Modüller</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>Modül 01</div>
+    <h2>Adisyon &amp; <span class="acc">POS</span></h2>
+    <p class="lead">Sipariş, adisyon, ödeme — tek dokunuş. iPad ve Android tablet uyumlu, bulut senkron. Yazar kasa devri kapanır.</p>
+    <div class="modsplit">
+      <div class="feats2"><div class="feat"><span class="chip"><svg class="ic"><use href="#i-bolt"/></svg></span><div class="ftx"><div class="ftitle">Hızlı satış</div><div class="fbody">Dokunmatik hızlı menü; kasada gecikme sıfırlanır, fiş anında kesilir.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-table"/></svg></span><div class="ftx"><div class="ftitle">Masa yönetimi</div><div class="fbody">Açık hesap, masa birleştirme &amp; taşıma, bölge düzeni, rezervasyon.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-split"/></svg></span><div class="ftx"><div class="ftitle">Kısmi ödeme &amp; bölüşme</div><div class="fbody">"3 biranın 1'ini öde" — adet bazlı, eşit bölme, ürün seçerek veya tutarla; karışık nakit+kart.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-receipt"/></svg></span><div class="ftx"><div class="ftitle">Veresiye &amp; cari hesap</div><div class="fbody">İsme açık borç defteri, ödeme planı, tahsilat takibi; iç tüketim ve ikram ayrı izlenir.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-clock"/></svg></span><div class="ftx"><div class="ftitle">Vardiya + X/Z raporu</div><div class="fbody">Açılış kasası, vardiya kapanışı, X ara rapor / Z gün sonu; kasa farkı anında görünür.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-printer"/></svg></span><div class="ftx"><div class="ftitle">Yazıcı &amp; güvenlik</div><div class="fbody">Fiş, adisyon, mutfak fişi otomatik basılır (Bluetooth/USB). Kasaya PIN'li erişim.</div></div></div></div>
+      <div class="modimg"><div class="devwrap"><div class="glow"></div><div class="frame tablet"><div class="screen"><img loading="lazy" src="assets/pos.jpg" alt="POS iPad ekranı"></div></div></div></div>
+    </div>
+    <div class="foot"><span class="flabel">05 · Adisyon &amp; POS</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>Modül 02</div>
+    <h2>QR Menü &amp; <span class="acc">Masadan Sipariş</span></h2>
+    <p class="lead">Misafir masadaki QR'ı okutur; menü anında açılır ve siparişini kendi telefonundan verir — garson beklemeden. Sipariş saniyeler içinde mutfağa düşer.</p>
+    <div class="modsplit">
+      <div class="feats2"><div class="feat"><span class="chip"><svg class="ic"><use href="#i-qr"/></svg></span><div class="ftx"><div class="ftitle">Masadan sipariş</div><div class="fbody">Sepet, ürün notu, varyant &amp; ekstra seçimi; sipariş masa numarasıyla mutfağa anlık iletilir.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-globe"/></svg></span><div class="ftx"><div class="ftitle">4 dil dahil</div><div class="fbody">Türkçe, İngilizce, Rusça, Almanca — tek dokunuşla geçiş. Ek dil paketi ücreti yok.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-activity"/></svg></span><div class="ftx"><div class="ftitle">Canlı sipariş takibi</div><div class="fbody">"Hazırlanıyor → Hazır → Servis edildi" — misafir durumu telefonundan izler.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-bell"/></svg></span><div class="ftx"><div class="ftitle">Garson çağır</div><div class="fbody">Garson, hesap, su, temizlik — tek dokunuş; çağrı kasa ve garson paneline anında düşer.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-refresh"/></svg></span><div class="ftx"><div class="ftitle">Sıfır baskı, anlık güncelleme</div><div class="fbody">Fiyat/ürün değişikliği 60 saniyede yayında. Stokta olmayan ürün otomatik gizlenir.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-leaf"/></svg></span><div class="ftx"><div class="ftitle">Kalori, alerjen &amp; içerik</div><div class="fbody">Yasal zorunluluk olan kalori bilgisi dahil; ürün bazında alerjen ve içerik; KDV dahil fiyat; işletmenin renkleri ve logosuyla.</div></div></div></div>
+      <div class="modimg"><div class="devwrap"><div class="badge">Canlı üründen gerçek ekran</div><div class="glow"></div><div class="frame phone"><div class="screen"><img loading="lazy" src="assets/menu.jpg" alt="Kabasakal QR menü"></div></div></div></div>
+    </div>
+    <div class="foot"><span class="flabel">06 · QR Menü &amp; Sipariş</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>Modül 03</div>
+    <h2>Mutfak &amp; Bar <span class="acc">Ekranı</span></h2>
+    <p class="lead">QR'dan veya kasadan gelen her sipariş mutfağa ve bara anlık düşer. Açık tema, net durum takibi, sesli uyarı.</p>
+    <div class="modsplit">
+      <div class="feats2"><div class="feat"><span class="chip"><svg class="ic"><use href="#i-activity"/></svg></span><div class="ftx"><div class="ftitle">Anlık sipariş akışı</div><div class="fbody">Yeni siparişler saniyesinde listeye düşer; hazırlık durumu tek dokunuşla ilerler.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-split"/></svg></span><div class="ftx"><div class="ftitle">Mutfak &amp; bar ayrı</div><div class="fbody">İki ayrı istasyon ekranı; her biri kendi sırasını yönetir, birlikte servis senkronu korunur.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-volume"/></svg></span><div class="ftx"><div class="ftitle">Sesli uyarı</div><div class="fbody">Yeni sipariş ve hazır sinyali sesle bildirilir; yoğun saatte hiçbir fiş gözden kaçmaz.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-clock"/></svg></span><div class="ftx"><div class="ftitle">Süre takibi &amp; gecikme uyarısı</div><div class="fbody">Her fişte geçen süre; bekleyen sipariş renkle vurgulanır, uzarsa yönetime uyarı gider.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-receipt"/></svg></span><div class="ftx"><div class="ftitle">Mutfak fişi</div><div class="fbody">İstasyona göre otomatik termal baskı — ekran + kâğıt birlikte çalışır.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-chart"/></svg></span><div class="ftx"><div class="ftitle">Performans verisi</div><div class="fbody">Hazırlık süreleri raporlara işlenir; mutfak hızını ölçer, darboğazı gösterir.</div></div></div></div>
+      <div class="modimg"><div class="devwrap"><div class="glow"></div><div class="frame wide"><div class="screen"><img loading="lazy" src="assets/kds.jpg" alt="Mutfak KDS ekranı"></div></div></div></div>
+    </div>
+    <div class="foot"><span class="flabel">07 · Mutfak &amp; Bar Ekranı</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>Modül 04</div>
+    <h2>Yönetim &amp; <span class="acc">Analitik</span></h2>
+    <p class="lead">İşletmenin tüm verisi tek konsolda; tarayıcıdan, telefondan, her yerden. Herkes kendi rolüyle, yalnız yetkili olduğu ekrana erişir.</p>
+    <div class="modsplit">
+      <div class="feats2"><div class="feat"><span class="chip"><svg class="ic"><use href="#i-eye"/></svg></span><div class="ftx"><div class="ftitle">Canlı kasa görünümü</div><div class="fbody">Hangi masa ne sipariş verdi, hesap açık mı, günün cirosu — tek ekranda, anlık.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-chart"/></svg></span><div class="ftx"><div class="ftitle">13+ hazır rapor</div><div class="fbody">Ciro, ürün, kategori, personel performansı, saatlik yoğunluk, iptal/iade, ödeme kırılımı.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-filter"/></svg></span><div class="ftx"><div class="ftitle">QR davranış analitiği</div><div class="fbody">Kim neye baktı, en çok görüntülenen ürün, sepet dönüşüm hunisi, dil dağılımı.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-share"/></svg></span><div class="ftx"><div class="ftitle">Birlikte satış analizi</div><div class="fbody">Hangi ürünler birlikte satılıyor (market basket) — menü ve kampanya kararına veri desteği.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-download"/></svg></span><div class="ftx"><div class="ftitle">Muhasebeci dostu export</div><div class="fbody">CSV/XLSX dışa aktarım; gün sonu, kategori ve KDV kırılımıyla mali müşavire hazır.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-shield"/></svg></span><div class="ftx"><div class="ftitle">6 rol, yetki &amp; denetim</div><div class="fbody">Sahip, müdür, kasiyer, garson, bar, mutfak — rol bazlı erişim; kritik işlemler denetim kaydında.</div></div></div></div>
+      <div class="modimg"><div class="devwrap"><div class="glow"></div><div class="frame laptop"><div class="screen"><img loading="lazy" src="assets/admin.jpg" alt="Yönetim paneli"></div></div></div></div>
+    </div>
+    <div class="foot"><span class="flabel">08 · Yönetim &amp; Analitik</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>Modül 05</div>
+    <h2>Stok, Reçete &amp; <span class="acc">Muhasebe</span></h2>
+    <div class="split2">
+      <div class="bignum-col">
+        <div class="bignum">6</div>
+        <div class="bignum-t">arka ofis işlevi,<br>tek pakette dahil.</div>
+        <p class="bignum-b">Rakiplerin ayrı modül olarak sattığı stok, reçete, cari, gider, bordro ve OCR — PosHaus'ta standart.</p>
+        <div class="metrics">
+          <div class="metric"><b>0</b><small>elle veri girişi<br>(OCR ile otomatik)</small></div>
+          <div class="metric"><b class="sm">COGS</b><small>ürün bazında<br>gerçek kâr marjı</small></div>
+        </div>
+      </div>
+      <div class="listcol"><div class="lrow"><span class="chip"><svg class="ic"><use href="#i-cube"/></svg></span><div class="ltx"><div class="lt">Stok &amp; kritik seviye</div><div class="lb">Birim bazlı stok (adet/litre/kg); kritik seviyede otomatik uyarı.</div></div></div><div class="lrow"><span class="chip"><svg class="ic"><use href="#i-receipt"/></svg></span><div class="ltx"><div class="lt">Reçete &amp; gerçek maliyet</div><div class="lb">Reçeteler satış anında maliyeti (COGS) hesaplar; kâr marjı ürün bazında.</div></div></div><div class="lrow"><span class="chip"><svg class="ic"><use href="#i-book"/></svg></span><div class="ltx"><div class="lt">Tedarikçi cari hesabı</div><div class="lb">Borç/alacak defteri, dekont eşleştirme, vade takibi, ödeme onay akışı.</div></div></div><div class="lrow"><span class="chip"><svg class="ic"><use href="#i-truck"/></svg></span><div class="ltx"><div class="lt">Satın alma &amp; anlaşmalar</div><div class="lb">Sipariş → teslim → fatura zinciri; litre bazlı tedarik taahhüt takibi.</div></div></div><div class="lrow"><span class="chip"><svg class="ic"><use href="#i-folder"/></svg></span><div class="ltx"><div class="lt">Gider takibi</div><div class="lb">Kategorili gider kaydı; kira/fatura gibi tekrarlı giderler otomatik oluşur.</div></div></div><div class="lrow"><span class="chip"><svg class="ic"><use href="#i-id"/></svg></span><div class="ltx"><div class="lt">Bordro &amp; mesai</div><div class="lb">Personel mesai, dönem bordrosu, avans ve prim; işveren maliyeti raporu.</div></div></div></div>
+    </div>
+    <div class="foot"><span class="flabel">09 · Stok &amp; Muhasebe</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>Modül 06</div>
+    <h2>Üyelik, Kampanya &amp; <span class="acc">CRM</span></h2>
+    <p class="lead">Misafir bir kere gelmesin, hep gelsin. Üyelik ve kampanya motoru sadık müşteri yaratır; işletme kimin ne aldığını bilir.</p>
+    <div class="modsplit">
+      <div class="feats2"><div class="feat"><span class="chip"><svg class="ic"><use href="#i-userplus"/></svg></span><div class="ftx"><div class="ftitle">Üye girişi</div><div class="fbody">E-posta veya Google ile saniyede üyelik; misafir isterse üye olmadan da sipariş verir.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-percent"/></svg></span><div class="ftx"><div class="ftitle">Sadakat indirimi</div><div class="fbody">İlk siparişe otomatik %10; üyeye özel kalıcı indirim ve doğum günü/rozet kurguları.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-megaphone"/></svg></span><div class="ftx"><div class="ftitle">Kampanya motoru</div><div class="fbody">Gün, saat, kategori veya üyelere özel kampanyalar: happy hour, hafta içi menü, üye fiyatı.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-users"/></svg></span><div class="ftx"><div class="ftitle">Müşteri hub'ı</div><div class="fbody">Ziyaret sıklığı, toplam harcama, favori ürünler; VIP / sık gelen / pasif segmentleri.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-chart"/></svg></span><div class="ftx"><div class="ftitle">Kampanya etki raporu</div><div class="fbody">Hangi kampanya ne kadar ciro getirdi, kaç misafire ulaştı — veriyle karar verin.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-shield"/></svg></span><div class="ftx"><div class="ftitle">KVKK uyumu</div><div class="fbody">Aydınlatma metni, açık rıza, veri başvuru ve silme akışları ürünle birlikte gelir.</div></div></div></div>
+      <div class="modimg"><div class="devwrap"><div class="badge">Canlı üründen gerçek ekran</div><div class="glow"></div><div class="frame phone"><div class="screen"><img loading="lazy" src="assets/crm.jpg" alt="Kabasakal üye girişi"></div></div></div></div>
+    </div>
+    <div class="foot"><span class="flabel">10 · Üyelik &amp; CRM</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>04 Entegrasyonlar</div>
+    <h2>Sahada çalışan <span class="acc">akıllı bağlantılar.</span></h2>
+    <div class="split2 gap">
+      <div class="grp"><div class="grptag">Entegrasyonlar</div><div class="grprows"><div class="feat"><span class="chip"><svg class="ic"><use href="#i-send"/></svg></span><div class="ftx"><div class="ftitle">Telegram botu</div><div class="fbody">Yeni sipariş ve garson çağrısı anında telefona düşer; sipariş durumu iki yönlü senkronlanır. Düşük stok ve geciken sipariş uyarıları da aynı kanaldan gelir.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-scan"/></svg></span><div class="ftx"><div class="ftitle">Yapay zekâ ile fiş okuma (OCR)</div><div class="fbody">Tedarikçi fişinin fotoğrafı → otomatik alım kaydı, stok girişi ve gider. Muhasebe elle giriş olmadan işler.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-printer"/></svg></span><div class="ftx"><div class="ftitle">Termal yazıcı</div><div class="fbody">Bluetooth ve USB termal yazıcı desteği; kasa fişi, adisyon ve istasyon bazlı mutfak fişi otomatik basılır.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-wifi"/></svg></span><div class="ftx"><div class="ftitle">Gerçek zamanlı altyapı</div><div class="fbody">Sipariş, masa ve çağrı verisi tüm ekranlara canlı yayınlanır; sayfa yenilemeye gerek kalmaz.</div></div></div></div></div>
+      <div class="grp"><div class="grptag">Platformlar</div><div class="grprows"><div class="feat"><span class="chip"><svg class="ic"><use href="#i-monitor"/></svg></span><div class="ftx"><div class="ftitle">Web — kurulum gerektirmez</div><div class="fbody">Misafir menüsü, kasa ve yönetim paneli her tarayıcıda; telefon, tablet, laptop.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-phone"/></svg></span><div class="ftx"><div class="ftitle">iOS &amp; Android uygulamaları</div><div class="fbody">İşletme sahibi ve personel için native uygulamalar; anlık bildirim, yazıcı köprüsü.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-lock"/></svg></span><div class="ftx"><div class="ftitle">Kiosk modu</div><div class="fbody">Kasa tableti kilitli kiosk olarak çalışır: tek uygulama, tam ekran, kapatılamaz.</div></div></div><div class="feat"><span class="chip"><svg class="ic"><use href="#i-database"/></svg></span><div class="ftx"><div class="ftitle">Veri sahipliği sizde</div><div class="fbody">Veriler kiralık yabancı buluta değil, size özel kurulan altyapıya yazılır; KVKK uyumlu, denetim kayıtlı.</div></div></div></div></div>
+    </div>
+    <div class="foot"><span class="flabel">11 · Entegrasyonlar &amp; Platformlar</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>Saha</div>
+    <h2>Sahadan kanıt: <span class="acc">Kabasakal.</span></h2>
+    <div class="modsplit">
+      <div class="kaba-left">
+        <div class="kaba-head"><span class="bignum sm2">1</span>
+          <div class="kaba-htx">mekân,<br>her gün canlı serviste.</div></div>
+        <p class="kaba-b">Mersin'de sahilde yaşayan bir işletme, PosHaus'un <b>tüm modüllerini</b> her gün gerçek serviste kullanıyor — donanım + yazılım, tek anahtar teslim paket.</p>
+        <div class="kaba-boxes">
+          <div class="kbox"><div class="kbhead"><span class="chip"><svg class="ic"><use href="#i-monitor"/></svg></span><div class="kbt">Donanım</div></div><div class="kbb">iPad kasa · termal yazıcı · mutfak/bar KDS ekranı · anahtar teslim kurulum & saha eğitimi</div></div>
+          <div class="kbox"><div class="kbhead"><span class="chip"><svg class="ic"><use href="#i-code"/></svg></span><div class="kbt">Yazılım</div></div><div class="kbb">QR menü (4 dil) · masadan sipariş · garson çağır · üyelik · kasa · KDS · stok-muhasebe · Telegram + OCR</div></div>
+        </div>
+        <div class="kstrip"><span class="chip"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Canlı demo için tek gereken:</b> Kabasakal'da masaya oturmak.</span></div>
+      </div>
+      <div class="modimg"><div class="devwrap"><div class="glow"></div><div class="frame phone"><div class="screen"><img loading="lazy" src="assets/kabasakal.jpg" alt="Kabasakal splash"></div></div></div></div>
+    </div>
+    <div class="foot"><span class="flabel">12 · Saha</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>Saha — Misafir</div>
+    <h2>Masadan başlayan <span class="acc">tek akış.</span></h2>
+    <p class="lead">Misafir oturur, QR'ı okutur, gerisi telefonda akar: siparişini kendisi verir, mutfağa anlık düşer; isterse garson çağırır, üye olup indirim kazanır, hesabı tek dokunuşla ister.</p>
+    <div class="journeystrip"><div class="pstep"><div class="pshead"><span class="jdot sm">1</span><span class="pslabel">Çoklu Dil</span></div><div class="frame phone slim"><div class="screen"><img loading="lazy" src="assets/j-lang.jpg" alt="Çoklu Dil"></div></div></div><div class="pstep"><div class="pshead"><span class="jdot sm">2</span><span class="pslabel">QR → Menü</span></div><div class="frame phone slim"><div class="screen"><img loading="lazy" src="assets/j-menu.jpg" alt="QR → Menü"></div></div></div><div class="pstep"><div class="pshead"><span class="jdot sm">3</span><span class="pslabel">Masadan Sipariş</span></div><div class="frame phone slim"><div class="screen"><img loading="lazy" src="assets/j-cart.jpg" alt="Masadan Sipariş"></div></div></div><div class="pstep"><div class="pshead"><span class="jdot sm">4</span><span class="pslabel">Üyelik &amp; İndirim</span></div><div class="frame phone slim"><div class="screen"><img loading="lazy" src="assets/j-login.jpg" alt="Üyelik &amp; İndirim"></div></div></div><div class="pstep"><div class="pshead"><span class="jdot sm">5</span><span class="pslabel">Garson Çağır &amp; Hesap</span></div><div class="frame phone slim"><div class="screen"><img loading="lazy" src="assets/j-garson.jpg" alt="Garson Çağır &amp; Hesap"></div></div></div></div>
+    <div class="foot"><span class="flabel">13 · Misafir Yolculuğu</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>05 Özellik Kataloğu</div>
+    <div class="split2">
+      <div class="claim-col">
+        <h2>A'dan Z'ye <span class="acc">her şey dahil.</span></h2>
+        <div class="bignum plus">60<span>+</span></div>
+        <div class="bignum-t">özellik, tek pakette.</div>
+        <p class="bignum-b">Rakiplerin ek modül olarak ücretlendirdiği her şey — 6 kategori, standart pakette dahil.</p>
+        <div class="ministats">
+          <div class="mstat"><b>0</b><span>gizli ek ücret</span></div>
+          <div class="mstat"><b>4</b><span>dilde misafir menüsü</span></div>
+          <div class="mstat"><b>13+</b><span>hazır yönetim raporu</span></div>
+        </div>
+      </div>
+      <div class="catgrid"><div class="catcard"><span class="chip"><svg class="ic"><use href="#i-receipt"/></svg></span><div class="ctx"><div class="cattitle">Satış &amp; Kasa</div><div class="catbody">Hızlı satış · masa birleştirme · kısmi/karışık ödeme · veresiye · vardiya, X/Z · PIN'li erişim</div></div></div><div class="catcard"><span class="chip"><svg class="ic"><use href="#i-qr"/></svg></span><div class="ctx"><div class="cattitle">QR Menü &amp; Sipariş</div><div class="catbody">Masadan sipariş · 4 dil · canlı takip · garson çağır · varyant/ekstra · kalori · alerjen · 60 sn güncelleme</div></div></div><div class="catcard"><span class="chip"><svg class="ic"><use href="#i-chef"/></svg></span><div class="ctx"><div class="cattitle">Mutfak &amp; Bar</div><div class="catbody">KDS · ayrı bar istasyonu · sesli uyarı · hazırlık süresi &amp; renk · geciken uyarısı · mutfak fişi</div></div></div><div class="catcard"><span class="chip"><svg class="ic"><use href="#i-chart"/></svg></span><div class="ctx"><div class="cattitle">Yönetim &amp; Analitik</div><div class="catbody">Canlı dashboard · 13+ rapor · yoğunluk analizi · market basket · CSV/XLSX export · 6 rol &amp; denetim</div></div></div><div class="catcard"><span class="chip"><svg class="ic"><use href="#i-cube"/></svg></span><div class="ctx"><div class="cattitle">Stok &amp; Muhasebe</div><div class="catbody">Stok &amp; kritik uyarı · reçete/COGS · kâr marjı · cari &amp; vade · dekont eşleştirme · gider · bordro</div></div></div><div class="catcard"><span class="chip"><svg class="ic"><use href="#i-users"/></svg></span><div class="ctx"><div class="cattitle">Üyelik &amp; Entegrasyon</div><div class="catbody">Sadakat &amp; kampanya · müşteri segmentasyonu · Telegram + OCR · termal yazıcı · iOS/Android · KVKK</div></div></div></div>
+    </div>
+    <div class="foot"><span class="flabel">14 · Özellik Kataloğu</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>06 Pazar Konumu</div>
+    <h2>Pazardaki boşluk <span class="acc">nerede?</span></h2>
+    <p class="lead">Türkiye'de 50'den fazla oyuncu var; çoğu tek bir işi yapar ve her modülü ayrı ücretlendirir. Yazılım + donanım + arka ofis + marka bağımsız (white-label) paketini bir arada veren yok.</p>
+    <div class="tablewrap"><table class="cmp"><thead><tr><th class=first>Çözüm</th><th>Yazılım</th><th>Donanım Kurulumu</th><th>Stok + Muhasebe</th><th>4 Dil QR Menü</th><th>Mutfak (KDS)</th><th>White-label</th></tr></thead><tbody><tr><td class="first">Yaygın POS / adisyon yazılımları</td><td><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></td><td><span class="part">kısmi</span></td><td><span class="part">ek ücretli</span></td><td><span class="no">✕</span></td><td><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></td><td><span class="no">✕</span></td></tr><tr><td class="first">QR menü uygulamaları</td><td><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td><span class="part">kısmi</span></td><td><span class="no">✕</span></td><td><span class="no">✕</span></td></tr><tr><td class="first">Yalnızca ödeme çözümleri</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td><span class="no">✕</span></td></tr><tr class="phrow"><td class="first ph">PosHaus</td><td><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></td><td><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></td><td><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></td><td><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></td><td><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></td><td><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></td></tr></tbody></table></div>
+    <div class="cmp-cards"><div class="cmpcard"><div class="cmpname">Yaygın POS / adisyon yazılımları</div><div class="cmprows"><div class="cmprow"><span class="crlabel">Yazılım</span><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></div><div class="cmprow"><span class="crlabel">Donanım Kurulumu</span><span class="part">kısmi</span></div><div class="cmprow"><span class="crlabel">Stok + Muhasebe</span><span class="part">ek ücretli</span></div><div class="cmprow"><span class="crlabel">4 Dil QR Menü</span><span class="no">✕</span></div><div class="cmprow"><span class="crlabel">Mutfak (KDS)</span><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></div><div class="cmprow"><span class="crlabel">White-label</span><span class="no">✕</span></div></div></div><div class="cmpcard"><div class="cmpname">QR menü uygulamaları</div><div class="cmprows"><div class="cmprow"><span class="crlabel">Yazılım</span><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></div><div class="cmprow"><span class="crlabel">Donanım Kurulumu</span><span class="no">✕</span></div><div class="cmprow"><span class="crlabel">Stok + Muhasebe</span><span class="no">✕</span></div><div class="cmprow"><span class="crlabel">4 Dil QR Menü</span><span class="part">kısmi</span></div><div class="cmprow"><span class="crlabel">Mutfak (KDS)</span><span class="no">✕</span></div><div class="cmprow"><span class="crlabel">White-label</span><span class="no">✕</span></div></div></div><div class="cmpcard"><div class="cmpname">Yalnızca ödeme çözümleri</div><div class="cmprows"><div class="cmprow"><span class="crlabel">Yazılım</span><span class="no">✕</span></div><div class="cmprow"><span class="crlabel">Donanım Kurulumu</span><span class="no">✕</span></div><div class="cmprow"><span class="crlabel">Stok + Muhasebe</span><span class="no">✕</span></div><div class="cmprow"><span class="crlabel">4 Dil QR Menü</span><span class="no">✕</span></div><div class="cmprow"><span class="crlabel">Mutfak (KDS)</span><span class="no">✕</span></div><div class="cmprow"><span class="crlabel">White-label</span><span class="no">✕</span></div></div></div><div class="cmpcard ph"><div class="cmpname">PosHaus</div><div class="cmprows"><div class="cmprow"><span class="crlabel">Yazılım</span><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></div><div class="cmprow"><span class="crlabel">Donanım Kurulumu</span><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></div><div class="cmprow"><span class="crlabel">Stok + Muhasebe</span><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></div><div class="cmprow"><span class="crlabel">4 Dil QR Menü</span><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></div><div class="cmprow"><span class="crlabel">Mutfak (KDS)</span><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></div><div class="cmprow"><span class="crlabel">White-label</span><span class="yes"><svg class="ic sm"><use href="#i-check"/></svg></span></div></div></div></div>
+    <div class="split2 gap mt">
+      <div class="buycard">
+        <div class="buytitle">Kirala değil, satın al</div>
+        <div class="buyanchor">Abonelik değil, mülkiyet.</div>
+        <p class="buybody">Rakip sistemlerde her modül ayrı ücretlidir; ödeme her yıl yenilenir. PosHaus'ta model <b>tek seferlik lisans + yıllık bakımdır</b> — sistemin sahibi sizsiniz, veriniz sizde kalır.</p>
+      </div>
+      <div class="roadcard">
+        <div class="roadhead"><span class="roadtitle">Yol haritası</span><span class="soon">YAKINDA</span></div>
+        <div class="chips">
+          <span>QR / online ödeme</span><span>Yemeksepeti & Getir</span><span>e-Fatura / e-Fiş</span>
+          <span>Çoklu şube & merkezi yönetim</span><span>Self-servis kiosk</span><span>Otel oda hesabı</span><span>SMS bildirimleri</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span class="flabel">15 · Pazar &amp; Yol Haritası</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section><section class="slide close">
+  <div class="wrap">
+    <div class="kick"><span class="kdash"></span>Neden PosHaus</div>
+    <h2>Rekabet her gün dijitalleşir. <span class="acc">Sıra sizde.</span></h2>
+    <p class="lead">Misafir artık QR menü, masadan sipariş ve hızlı servis bekler. PosHaus ile 4 haftada canlıya geçilir; fark ilk haftadan görünür.</p>
+    <div class="grid3"><div class="card"><span class="chip"><svg class="ic"><use href="#i-cpu"/></svg></span><div class="ctitle mt2">Sektöre Özgü Mimari</div><div class="cbody">Standart POS değil; restoran, bar, kafe ve beach club operasyonunun gerçek ritmine göre yapılandırılmış sistem.</div></div><div class="card"><span class="chip"><svg class="ic"><use href="#i-chart"/></svg></span><div class="ctitle mt2">Her Süreç Ölçülebilir</div><div class="cbody">Mutfak hazırlık süresinden ürün kâr marjına, her metrik raporlanır ve optimize edilir.</div></div><div class="card"><span class="chip"><svg class="ic"><use href="#i-sparkle"/></svg></span><div class="ctitle mt2">evohaus Güvencesi</div><div class="cbody">Yapay zekâ destekli Ar-Ge, Mersin Teknopark merkezli geliştirme, sürekli güncelleme ve yerel destek.</div></div></div>
+    <div class="split2 gap mt">
+      <div class="brandpanel">
+        <span class="evolock big"><img src="assets/rabbit.png" alt=""><span>evohaus</span></span>
+        <div class="bptitle">Operasyonunuz için doğru sistemi birlikte tasarlayalım.</div>
+        <div class="bpsub">PosHaus · HoReCa İşletim Sistemi</div>
+      </div>
+      <div class="ctapanel">
+        <div class="ctatitle">Keşif için bize ulaşın</div>
+        <div class="ctabar"></div>
+        <div class="ctarow"><b>nail@evohaus.org</b> · <b>+90 531 868 86 13</b></div>
+        <div class="ctarow sub">www.evohaus.org · Mersin Teknopark, Türkiye</div>
+      </div>
+    </div>
+    <div class="foot"><span class="flabel">16 · Kapanış</span><span class="flock"><b>PosHaus</b><i>by evohaus</i></span></div>
+  </div>
+</section>
+</body>
+</html>
