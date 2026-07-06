@@ -15,20 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # First run creates the Pages project; later runs no-op (already exists).
-      - name: Ensure Pages project exists
-        uses: cloudflare/wrangler-action@v3
-        continue-on-error: true
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages project create poshaus-deck --production-branch=main
-
       - name: Deploy
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v3.14
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=poshaus-deck --branch=main
-
-# retrigger 2026-07-06
+          command: pages deploy . --project-name=poshaus-deck --branch=main --commit-dirty=true
